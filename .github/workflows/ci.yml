@@ -19,4 +19,6 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run pytest -q  # unit tests need no API key or database
-      - run: uv run pip-audit --skip-editable
+      # CVE-2026-137940 (Pillow ImageMath crash) has no fixed release yet and ImageMath is not used here.
+      # Remove once Pillow ships a fix.
+      - run: uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940
